@@ -1,0 +1,57 @@
+<div class="catalog-page">
+  <div class="catalog-header">
+    <h1>Our Products</h1>
+    <p>Discover our curated collection of premium products</p>
+  </div>
+
+  <div class="catalog-filters">
+    <div class="search-box">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Search products..."
+      />
+    </div>
+
+    <div class="category-filters">
+      <button
+        class="category-btn"
+        [class.active]="selectedCategory === ''"
+        (click)="onCategoryChange('')"
+      >
+        All
+      </button>
+      <button
+        *ngFor="let cat of categories"
+        class="category-btn"
+        [class.active]="selectedCategory === cat"
+        (click)="onCategoryChange(cat)"
+      >
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadProducts()">Try Again</button>
+  </div>
+
+  <div class="products-grid" *ngIf="!isLoading && !errorMessage">
+    <app-product-card
+      *ngFor="let product of filteredProducts"
+      [product]="product"
+    ></app-product-card>
+  </div>
+
+  <div class="no-results" *ngIf="!isLoading && !errorMessage && filteredProducts.length === 0">
+    <p>No products found matching your criteria.</p>
+    <button (click)="clearFilters()">Clear Filters</button>
+  </div>
+</div>

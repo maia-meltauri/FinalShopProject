@@ -1,0 +1,21 @@
+<div class="product-card" [routerLink]="['/catalog', product.id]">
+  <div class="product-image">
+    <img [src]="product.image" [alt]="product.name" loading="lazy" />
+    <span class="category-badge">{{ product.category }}</span>
+  </div>
+  <div class="product-info">
+    <h3 class="product-name">{{ product.name }}</h3>
+    <div class="product-rating">
+      <span class="stars">
+        <span *ngFor="let star of ratingStars" [class.filled]="star === '★'">{{ star }}</span>
+      </span>
+      <span class="rating-value">{{ product.rating }}</span>
+    </div>
+    <div class="product-footer">
+      <span class="product-price">${{ product.price.toFixed(2) }}</span>
+      <span class="product-stock" [class.low-stock]="product.stock < 10">
+        {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+      </span>
+    </div>
+  </div>
+</div>

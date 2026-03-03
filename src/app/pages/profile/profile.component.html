@@ -1,0 +1,126 @@
+<div class="profile-page">
+  <div class="profile-section">
+    <div class="section-header">
+      <h1>My Profile</h1>
+      <button class="btn-edit" (click)="toggleEdit()" *ngIf="!isEditing">
+        Edit Profile
+      </button>
+    </div>
+
+    <div class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="profile-card" *ngIf="!isEditing && user">
+      <div class="profile-avatar">
+        {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+      </div>
+      <div class="profile-details">
+        <div class="detail-row">
+          <span class="label">Name</span>
+          <span class="value">{{ user.firstName }} {{ user.lastName }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Email</span>
+          <span class="value">{{ user.email }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Phone</span>
+          <span class="value">{{ user.phone }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Address</span>
+          <span class="value">{{ user.address }}</span>
+        </div>
+      </div>
+    </div>
+
+    <form *ngIf="isEditing" [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" formControlName="firstName"
+            [class.invalid]="firstName?.invalid && firstName?.touched" />
+          <div class="field-errors" *ngIf="firstName?.invalid && firstName?.touched">
+            <span *ngIf="firstName?.errors?.['required']">Required</span>
+            <span *ngIf="firstName?.errors?.['minlength']">At least 2 characters</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" formControlName="lastName"
+            [class.invalid]="lastName?.invalid && lastName?.touched" />
+          <div class="field-errors" *ngIf="lastName?.invalid && lastName?.touched">
+            <span *ngIf="lastName?.errors?.['required']">Required</span>
+            <span *ngIf="lastName?.errors?.['minlength']">At least 2 characters</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" formControlName="email"
+          [class.invalid]="email?.invalid && email?.touched" />
+        <div class="field-errors" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">Required</span>
+          <span *ngIf="email?.errors?.['email']">Invalid email</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" formControlName="phone"
+          [class.invalid]="phone?.invalid && phone?.touched" />
+        <div class="field-errors" *ngIf="phone?.invalid && phone?.touched">
+          <span *ngIf="phone?.errors?.['required']">Required</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <input type="text" id="address" formControlName="address"
+          [class.invalid]="address?.invalid && address?.touched" />
+        <div class="field-errors" *ngIf="address?.invalid && address?.touched">
+          <span *ngIf="address?.errors?.['required']">Required</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="toggleEdit()">Cancel</button>
+        <button type="submit" class="btn-save" [disabled]="isLoading">
+          {{ isLoading ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="orders-section">
+    <h2>Order History</h2>
+
+    <div class="no-orders" *ngIf="orders.length === 0">
+      <p>No orders yet.</p>
+    </div>
+
+    <div class="orders-list" *ngIf="orders.length > 0">
+      <div class="order-card" *ngFor="let order of orders">
+        <div class="order-header">
+          <span class="order-id">Order #{{ order.id }}</span>
+          <span class="order-status" [class]="order.status">{{ order.status }}</span>
+        </div>
+        <div class="order-items">
+          <div class="order-item" *ngFor="let item of order.items">
+            <span>{{ item.productName }} x{{ item.quantity }}</span>
+            <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
+          </div>
+        </div>
+        <div class="order-footer">
+          <span class="order-date">{{ order.createdAt | date:'medium' }}</span>
+          <span class="order-total">${{ order.totalPrice.toFixed(2) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

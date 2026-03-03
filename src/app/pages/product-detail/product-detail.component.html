@@ -1,0 +1,54 @@
+<div class="detail-page">
+  <a routerLink="/catalog" class="back-link">&larr; Back to Catalog</a>
+
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading product...</p>
+  </div>
+
+  <div class="error" *ngIf="errorMessage && !isLoading">
+    <p>{{ errorMessage }}</p>
+    <a routerLink="/catalog">Return to catalog</a>
+  </div>
+
+  <div class="product-detail" *ngIf="product && !isLoading">
+    <div class="product-image">
+      <img [src]="product.image" [alt]="product.name" />
+    </div>
+
+    <div class="product-info">
+      <span class="category">{{ product.category }}</span>
+      <h1 class="product-name">{{ product.name }}</h1>
+
+      <div class="product-rating">
+        <span class="stars">
+          <span *ngFor="let star of ratingStars" [class.filled]="star === '★'">{{ star }}</span>
+        </span>
+        <span class="rating-text">{{ product.rating }} / 5</span>
+      </div>
+
+      <p class="product-description">{{ product.description }}</p>
+
+      <div class="product-price">${{ product.price.toFixed(2) }}</div>
+
+      <div class="stock-info" [class.low]="product.stock < 10">
+        {{ product.stock > 0 ? product.stock + ' items in stock' : 'Out of stock' }}
+      </div>
+
+      <div class="quantity-selector" *ngIf="product.stock > 0">
+        <button (click)="decrementQuantity()" [disabled]="quantity <= 1">−</button>
+        <span class="quantity">{{ quantity }}</span>
+        <button (click)="incrementQuantity()" [disabled]="quantity >= product.stock">+</button>
+      </div>
+
+      <button
+        class="btn-add-cart"
+        (click)="addToCart()"
+        [disabled]="product.stock === 0"
+        [class.added]="addedToCart"
+      >
+        {{ addedToCart ? 'Added to Cart!' : product.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+</div>

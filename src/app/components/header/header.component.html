@@ -1,0 +1,30 @@
+<header class="header">
+  <div class="header-container">
+    <a routerLink="/catalog" class="logo">
+      <span class="logo-icon">🛒</span>
+      <span class="logo-text">Maiko Store</span>
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/catalog" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+        Catalog
+      </a>
+
+      <ng-container *ngIf="authService.isLoggedIn; else authLinks">
+        <a routerLink="/cart" routerLinkActive="active" class="nav-link cart-link">
+          Cart
+          <span class="cart-badge" *ngIf="(cartService.cartCount$ | async) as count">
+            {{ count }}
+          </span>
+        </a>
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link">Profile</a>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <ng-template #authLinks>
+        <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+        <a routerLink="/register" routerLinkActive="active" class="nav-link btn-register">Register</a>
+      </ng-template>
+    </nav>
+  </div>
+</header>
