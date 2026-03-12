@@ -4,12 +4,13 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Order } from '../models/order.model';
 import { AuthService } from './auth.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrderService {
-  private readonly apiUrl = 'http://localhost:3000/orders';
+  private readonly apiUrl = `${environment.apiUrl}/orders`;
 
   constructor(
     private http: HttpClient,
