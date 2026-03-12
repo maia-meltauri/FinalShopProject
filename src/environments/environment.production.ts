@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'KOYEB_URL_PLACEHOLDER'
+  apiUrl: 'https://organisational-abagail-maia-b5334f10.koyeb.app'
 };
